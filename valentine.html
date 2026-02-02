@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💘</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6eb, #fff);
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .buttons {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background-color: #555;
+            color: white;
+            position: absolute;
+            left: 190px;
+            top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Aliyah will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes 💘</button>
+        <button id="no">No 💔</button>
+    </div>
+
+    <div id="careMessage" class="message">
+        Tomorrow I’ll have a small care package for you 💝
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+        const question = document.getElementById("question");
+        const careMessage = document.getElementById("careMessage");
+
+        // Make the "No" button run away
+        noBtn.addEventListener("mouseover", () => {
+            const container = document.querySelector(".buttons");
+            
+            const maxX = container.clientWidth - noBtn.offsetWidth;
+            const maxY = container.clientHeight - noBtn.offsetHeight;
+                        
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        // Celebrate when "Yes" is clicked
+        yesBtn.addEventListener("click", () => {
+            question.innerText = "YAY!!! 🎉💖🥰";
+            noBtn.style.display = "none";
+
+            careMessage.classList.add("show");
+            launchConfetti();
+        });
+
+        function launchConfetti() {
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+    </script>
+
+</body>
+</html>
